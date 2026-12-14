@@ -125,6 +125,9 @@ namespace BetterSongSearch.UI {
 				downloadHistoryView.RefreshTable();
 		}
 
+		// The menu is created again when the game restarts after changing settings
+		void OnDestroy() => SongCore.Loader.SongsLoadedEvent -= SongcoreSongsLoaded;
+
 		void SongcoreSongsLoaded(object a, object b) {
 			foreach(var x in downloadHistoryView.downloadList)
 				if(x.status == DownloadHistoryEntry.DownloadStatus.Downloaded)
